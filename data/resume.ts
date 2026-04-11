@@ -129,7 +129,7 @@ export const projects: Project[] = [
       "Video recording features adopted across 4+ clinical modules",
     ],
     techStack: ["Angular 8", "TypeScript", "HTML5", "Video.js", "SignalR", "RxJS"],
-    featured: false,
+    featured: true,
   },
   {
     id: "spurt",
@@ -250,5 +250,26 @@ export const achievements = [
     label: "Engineers Mentored",
     description: "Task delegation, code reviews, and technical growth guidance",
     icon: "award",
+  },
+];
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  year: string;
+  description: string;
+  icon: string; // lucide icon key
+  credentialUrl?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    title: "GitHub Copilot Certification",
+    issuer: "GitHub",
+    year: "2026",
+    description:
+      "Certified in AI-assisted development workflows using GitHub Copilot — covering code completion, chat, and productivity patterns for professional engineers.",
+    icon: "bot",
+    credentialUrl: "https://learn.microsoft.com/api/credentials/share/en-gb/AkishaMaryJM-0134/8B672A6738342C41?sharingId=1214D543A889B753",
   },
 ];

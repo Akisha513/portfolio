@@ -2,14 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, Zap } from 'lucide-react';
 import { personalInfo } from '@/data/resume';
+import Logo from '../ui/Logo';
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -26,7 +28,21 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  const cycleTheme = () => {
+    if (theme === 'dark') setTheme('light');
+    else if (theme === 'light') setTheme('yellow');
+    else setTheme('dark');
+  };
+
+  const themeIcon =
+    theme === 'dark' ? <Sun size={18} /> :
+      theme === 'yellow' ? <Moon size={18} /> :
+        <Zap size={18} />;
+
+  const themeLabel =
+    theme === 'dark' ? 'Switch to light mode' :
+      theme === 'yellow' ? 'Switch to dark mode' :
+        'Switch to yellow mode';
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
@@ -36,9 +52,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'py-3 backdrop-blur-xl border-b' : 'py-5'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-3 backdrop-blur-xl border-b' : 'py-5'
+        }`}
       style={{
         backgroundColor: scrolled ? 'var(--bg-primary)' : 'transparent',
         borderColor: scrolled ? 'var(--border)' : 'transparent',
@@ -48,13 +63,11 @@ export default function Navbar() {
         {/* Logo */}
         <a
           href='#'
-          className='text-lg font-bold tracking-tight transition-opacity hover:opacity-80'
-          style={{ color: 'var(--text-primary)' }}
           aria-label='Go to top'
+          className='transition-opacity hover:opacity-80 flex items-center'
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         >
-          <span className='gradient-text'>
-            {personalInfo.name.split(' ')[0]}
-          </span>
+          <Logo />
         </a>
 
         {/* Desktop nav */}
@@ -77,13 +90,13 @@ export default function Navbar() {
         <div className='flex items-center gap-3'>
           {mounted && (
             <button
-              onClick={toggleTheme}
+              onClick={cycleTheme}
               className='p-2 rounded-lg transition-all hover:bg-[var(--bg-secondary)] focus-visible:outline-2'
               style={{ color: 'var(--text-secondary)' }}
-              aria-label='Toggle dark/light mode'
+              aria-label={themeLabel}
               id='theme-toggle'
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {themeIcon}
             </button>
           )}
 

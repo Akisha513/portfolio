@@ -21,30 +21,30 @@ impact: faster load times, cleaner codebases, and better user experiences.`;
 export const skills = {
   frontend: [
     { name: "React", level: 95 },
-    { name: "Next.js", level: 90 },
+    { name: "Next.js", level: 70 },
     { name: "TypeScript", level: 90 },
     { name: "Angular", level: 80 },
-    { name: "Redux / Zustand / NgRx", level: 88 },
-    { name: "Tailwind CSS", level: 88 },
-    { name: "React Query", level: 82 },
+    { name: "Redux / Zustand / NgRx", level: 80 },
+    { name: "Tailwind CSS", level: 80 },
+    { name: "React Query", level: 70 },
     { name: "Styled Components", level: 80 },
   ],
   backend: [
     { name: "Node.js", level: 80 },
-    { name: "Express.js", level: 78 },
-    { name: "TypeORM", level: 72 },
-    { name: "PostgreSQL", level: 75 },
+    { name: "Express.js", level: 70 },
+    { name: "TypeORM", level: 70 },
+    { name: "PostgreSQL", level: 70 },
     { name: "MongoDB", level: 70 },
     { name: "RESTful APIs", level: 90 },
   ],
   tools: [
-    { name: "Git & GitHub", level: 92 },
-    { name: "Docker", level: 72 },
-    { name: "CI/CD Pipelines", level: 75 },
-    { name: "Jest / RTL / Vitest", level: 85 },
+    { name: "Git & GitHub", level: 90 },
+    { name: "Docker", level: 70 },
+    { name: "CI/CD Pipelines", level: 70 },
+    { name: "Jest / RTL / Vitest", level: 80 },
     { name: "Google Gemini AI", level: 70 },
     { name: "GitHub Copilot", level: 80 },
-    { name: "Figma", level: 75 },
+    { name: "Figma", level: 70 },
   ],
 };
 
@@ -129,7 +129,7 @@ export const projects: Project[] = [
       "Video recording features adopted across 4+ clinical modules",
     ],
     techStack: ["Angular 8", "TypeScript", "HTML5", "Video.js", "SignalR", "RxJS"],
-    featured: false,
+    featured: true,
   },
   {
     id: "spurt",
@@ -250,5 +250,26 @@ export const achievements = [
     label: "Engineers Mentored",
     description: "Task delegation, code reviews, and technical growth guidance",
     icon: "award",
+  },
+];
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  year: string;
+  description: string;
+  icon: string; // lucide icon key
+  credentialUrl?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    title: "GitHub Copilot Certification",
+    issuer: "GitHub",
+    year: "2026",
+    description:
+      "Certified in AI-assisted development workflows using GitHub Copilot — covering code completion, chat, and productivity patterns for professional engineers.",
+    icon: "bot",
+    credentialUrl: "https://learn.microsoft.com/api/credentials/share/en-gb/AkishaMaryJM-0134/8B672A6738342C41?sharingId=1214D543A889B753",
   },
 ];
